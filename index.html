@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart To-Do & Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart To-Do & Study Planner</h1>
+      <p class="subtitle">Plan your daily study goals & track progress</p>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card card-total">
+        <span class="stat-label">Total Tasks</span>
+        <strong id="total-count">0</strong>
+      </div>
+      <div class="stat-card card-pending">
+        <span class="stat-label">Pending</span>
+        <strong id="pending-count">0</strong>
+      </div>
+      <div class="stat-card card-done">
+        <span class="stat-label">Completed</span>
+        <strong id="completed-count">0</strong>
+      </div>
+    </div>
+
+    <!-- Interactive Progress Bar -->
+    <div class="progress-wrapper">
+      <div class="progress-header">
+        <span>Study Progress</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Add Task Form -->
+    <form id="task-form">
+      <div class="input-row">
+        <input type="text" id="task-title" placeholder="Topic / Task (e.g., Data Science Unit 3)" required />
+        <input type="text" id="task-subject" placeholder="Subject (e.g., OS, Java, SE)" required />
+      </div>
+      <div class="input-row">
+        <select id="task-priority">
+          <option value="High">High Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="Low">Low Priority</option>
+        </select>
+        <input type="date" id="task-date" required />
+      </div>
+      <button type="submit" class="add-btn">+ Add Study Task</button>
+    </form>
+
+    <!-- Search & Filter Controls -->
+    <div class="controls-box">
+      <input type="text" id="search-input" placeholder="Search by topic or subject..." />
+      <div class="filter-box">
+        <button type="button" class="filter-btn active" data-filter="All">All</button>
+        <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+        <button type="button" class="filter-btn" data-filter="Completed">Completed</button>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <ul id="task-list"></ul>
+    <p id="empty-msg" class="empty-msg">No tasks yet. Add your first study goal above!</p>
+
+    <!-- Footer Action -->
+    <div class="footer-actions">
+      <button type="button" id="clear-completed-btn" class="clear-btn">Clear Completed</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
